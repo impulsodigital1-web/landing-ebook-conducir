@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende a manejar con calma — Guía práctica para conducir desde cero</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: #0c0a14;
+  color: #e8e4f0;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* ── CSS VARIABLES ────────────────────────────────────────────── */
+:root {
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body:    'Poppins', sans-serif;
+  --violet:     #7c4dff;
+  --violet-dk:  #4a2db0;
+  --violet-lt:  #a67cff;
+  --teal:       #00e5c8;
+  --teal-dk:    #00a891;
+  --gold:       #f5b342;
+  --bg:         #0c0a14;
+  --bg2:        #120f22;
+  --bg3:        #1a1530;
+  --text:       #e8e4f0;
+  --text-muted: #8a82a6;
+  --border:     rgba(124,77,255,0.18);
+  --glow:       rgba(124,77,255,0.25);
+  --glow-teal:  rgba(0,229,200,0.18);
+}
+
+/* ── NOISE TEXTURE overlay ────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ── UTILITY ──────────────────────────────────────────────────── */
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.container--wide { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--teal); border: 1px solid var(--teal);
+  padding: 5px 14px; border-radius: 40px;
+  margin-bottom: 20px;
+}
+.gradient-text {
+  background: linear-gradient(95deg, var(--violet-lt) 20%, var(--teal) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.accent { color: var(--teal); }
+.accent-v { color: var(--violet-lt); }
+.gold { color: var(--gold); }
+section { position: relative; z-index: 1; }
+
+/* ── ANIMATIONS ───────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(124,77,255,0.3), 0 0 80px rgba(124,77,255,0.1); }
+  50%       { box-shadow: 0 0 50px rgba(124,77,255,0.5), 0 0 120px rgba(124,77,255,0.2); }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.fade-up { animation: fadeUp 0.8s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
+
+/* ── ▌ HERO ───────────────────────────────────────────────────── */
+.hero {
+  min-height: 100svh;
+  display: flex; align-items: center;
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(124,77,255,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,229,200,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.hero-eyebrow span { color: var(--teal); }
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 800; line-height: 1.08;
+  letter-spacing: 0;
+  margin-bottom: 28px;
+}
+.hero h1 .line-break { display: block; }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: #b0a8c8;
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 44px;
+}
+.hero-sub strong { color: var(--text); font-weight: 600; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(120deg, var(--violet) 0%, #5e35b1 100%);
+  color: #fff;
+  font-family: var(--font-heading); font-size: 1rem; font-weight: 900;
+  padding: 18px 36px; border-radius: 8px;
+  text-decoration: none; border: none; cursor: pointer;
+  animation: pulseGlow 3s ease-in-out infinite;
+  transition: transform 0.2s, opacity 0.2s;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+.btn-primary .arrow { font-size: 1.2rem; transition: transform 0.2s; }
+.btn-primary:hover .arrow { transform: translateX(4px); }
+.section-cta {
+  max-width: 560px;
+  margin: 42px auto 0;
+  text-align: center;
+}
+.section-cta__offer {
+  color: var(--gold);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.section-cta__offer strong {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.section-cta__offer .old-price {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+.btn-section-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  background: linear-gradient(120deg, var(--teal) 0%, var(--teal-dk) 100%);
+  color: #0c0a14;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 900;
+  padding: 16px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 8px 40px rgba(0,229,200,0.22);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-section-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 54px rgba(0,229,200,0.32);
+}
+.hero-trust-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+.hero-trust-note span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hero-trust-note .trust-icon {
+  color: var(--teal);
+  font-size: 1rem;
+  line-height: 1;
+}
+.hero-social-proof {
+  margin-top: 28px;
+  display: inline-flex; align-items: center; gap: 14px;
+  max-width: 620px;
+  background: linear-gradient(120deg, rgba(245,179,66,0.12) 0%, rgba(124,77,255,0.08) 100%);
+  border: 1px solid rgba(245,179,66,0.28);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.9rem; color: #cfc7e6;
+  box-shadow: 0 12px 42px rgba(0,0,0,0.18);
+}
+.stars {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.proof-sep { width: 1px; height: 28px; background: rgba(245,179,66,0.28); }
+.proof-text strong {
+  color: var(--text);
+  font-weight: 800;
+}
+.hero-price-badge {
+  display: inline-block;
+  border: 1px solid var(--border);
+  background: rgba(124,77,255,0.08);
+  border-radius: 8px;
+  padding: 14px 24px;
+  margin-top: 0;
+  margin-bottom: 22px;
+  font-size: 0.88rem; color: var(--text-muted);
+}
+.hero-price-badge .price {
+  font-family: var(--font-heading); font-size: 1.6rem; font-weight: 900;
+  color: var(--text); display: block; margin-top: 2px;
+}
+.hero-price-badge .price-old {
+  text-decoration: line-through; color: var(--text-muted); margin-right: 8px;
+  font-size: 1rem;
+}
+
+/* ── ▌ URGENCY BAR ────────────────────────────────────────────── */
+.urgency-bar {
+  background: linear-gradient(90deg, rgba(245,179,66,0.12) 0%, rgba(245,179,66,0.06) 100%);
+  border-top: 1px solid rgba(245,179,66,0.25);
+  border-bottom: 1px solid rgba(245,179,66,0.25);
+  padding: 14px 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+.urgency-bar strong { font-weight: 700; }
+
+/* ── ▌ FOR WHOM ────────────────────────────────────────────────── */
+.for-whom { padding: 90px 0 0; }
+.for-whom h2 {
+  font-family: var(--font-heading); font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700; margin-bottom: 40px; color: var(--text-muted);
+}
+.for-whom h2 strong { color: var(--text); display: block; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.check-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 1.02rem; color: #c8c0e0; line-height: 1.55;
+}
+.check-list li::before {
+  content: '✓';
+  flex-shrink: 0; width: 26px; height: 26px;
+  background: rgba(0,229,200,0.12); border: 1px solid rgba(0,229,200,0.3);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; color: var(--teal); font-weight: 700;
+  margin-top: 2px;
+}
+
+/* ── ▌ PAIN SECTION ───────────────────────────────────────────── */
+.pain { padding: 90px 0; }
+.section-label {
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+  line-height: 1.15; letter-spacing: 0;
+  margin-bottom: 48px;
+}
+.pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .pain-grid { grid-template-columns: 1fr; } }
+.pain-card {
+  background: var(--bg2);
+  border: 1px solid rgba(255,100,100,0.12);
+  border-radius: 12px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.pain-card:hover { border-color: rgba(255,100,100,0.3); transform: translateY(-3px); }
+.pain-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, #ff6b6b, #ff4444);
+  opacity: 0.5;
+}
+.pain-number {
+  font-family: var(--font-heading);
+  font-size: 3.5rem; color: rgba(255,100,100,0.12);
+  line-height: 1; margin-bottom: 8px;
+  position: absolute; top: 16px; right: 20px;
+}
+.pain-card h3 {
+  font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800;
+  color: #ffb3b3; margin-bottom: 10px; line-height: 1.3;
+}
+.pain-card p { font-size: 0.9rem; color: #9a92b0; line-height: 1.6; }
+.pain-card-last {
+  grid-column: 1 / -1;
+  background: linear-gradient(120deg, rgba(255,80,80,0.06) 0%, var(--bg2) 100%);
+}
+
+/* ── ▌ WHAT CHANGES ───────────────────────────────────────────── */
+.transform { padding: 0 0 90px; }
+.transform-intro {
+  font-size: clamp(1.4rem, 3vw, 2rem); font-family: var(--font-heading);
+  font-weight: 700; line-height: 1.4; margin-bottom: 48px;
+  border-left: 3px solid var(--teal);
+  padding-left: 20px;
+}
+
+/* ── ▌ BENEFITS ───────────────────────────────────────────────── */
+.benefits { padding: 90px 0; background: var(--bg2); }
+.benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+@media (max-width: 640px) { .benefits-grid { grid-template-columns: 1fr; } }
+.benefit-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.benefit-card:hover { border-color: rgba(124,77,255,0.4); transform: translateY(-3px); }
+.benefit-icon {
+  font-size: 1.8rem; margin-bottom: 14px; display: block;
+  animation: float 4s ease-in-out infinite;
+}
+.benefit-card h3 {
+  font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800;
+  color: var(--violet-lt); margin-bottom: 10px;
+}
+.benefit-card p { font-size: 0.9rem; color: #9a92b0; line-height: 1.65; }
+.benefit-card.featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(120deg, rgba(124,77,255,0.08) 0%, var(--bg3) 100%);
+  border-color: rgba(124,77,255,0.3);
+  display: grid; grid-template-columns: auto 1fr;
+  align-items: center; gap: 24px;
+}
+.benefit-card.featured .benefit-icon { font-size: 2.5rem; margin: 0; }
+
+/* ── ▌ CONTENT BREAKDOWN ──────────────────────────────────────── */
+.contents { padding: 90px 0; }
+.contents-inner {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.contents-header {
+  background: linear-gradient(120deg, var(--violet-dk) 0%, #1e1640 100%);
+  padding: 36px 40px;
+}
+.contents-header h2 {
+  font-family: var(--font-heading); font-size: 1.5rem; font-weight: 900;
+  color: #fff; margin-bottom: 6px;
+}
+.contents-header p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+.chapter-list { padding: 8px 0; }
+.chapter-item {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding: 20px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.2s;
+}
+.chapter-item:hover { background: rgba(124,77,255,0.05); }
+.chapter-item:last-child { border-bottom: none; }
+.chapter-num {
+  flex-shrink: 0;
+  font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;
+  color: var(--violet); line-height: 1; margin-top: 2px; min-width: 32px;
+}
+.chapter-info h4 {
+  font-family: var(--font-heading); font-size: 1rem; font-weight: 800;
+  color: var(--text); margin-bottom: 4px;
+}
+.chapter-info p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+.chapter-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.chapter-tag {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+  padding: 2px 10px; border-radius: 40px;
+  background: rgba(0,229,200,0.1); color: var(--teal);
+  border: 1px solid rgba(0,229,200,0.2);
+}
+
+/* ── ▌ BONUSES ────────────────────────────────────────────────── */
+.bonuses { padding: 90px 0; background: var(--bg2); }
+.bonus-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 48px; }
+.bonus-card {
+  background: var(--bg3);
+  border: 1px solid rgba(245,179,66,0.15);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex; align-items: flex-start; gap: 20px;
+  transition: border-color 0.3s, transform 0.25s;
+  position: relative; overflow: hidden;
+}
+.bonus-card:hover { border-color: rgba(245,179,66,0.4); transform: translateX(4px); }
+.bonus-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--gold), rgba(245,179,66,0.3));
+}
+.bonus-emoji { font-size: 2rem; flex-shrink: 0; }
+.bonus-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 4px;
+}
+.bonus-card h3 {
+  font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800;
+  color: var(--text); margin-bottom: 6px; line-height: 1.3;
+}
+.bonus-card p { font-size: 0.88rem; color: #9a92b0; line-height: 1.55; }
+.bonus-value {
+  margin-left: auto; flex-shrink: 0;
+  font-family: var(--font-heading); font-size: 1rem; font-weight: 800;
+  color: rgba(245,179,66,0.5);
+  padding-left: 16px;
+  font-size: 0.9rem;
+}
+
+/* ── ▌ OFFER BOX ──────────────────────────────────────────────── */
+.offer { padding: 90px 0; }
+.offer-box {
+  background: linear-gradient(145deg, #1a1440 0%, #0f0d1e 100%);
+  border: 1px solid rgba(124,77,255,0.4);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(124,77,255,0.15), 0 40px 80px rgba(0,0,0,0.4);
+}
+.offer-header {
+  background: linear-gradient(120deg, var(--violet) 0%, var(--violet-dk) 100%);
+  padding: 36px 44px;
+  text-align: center;
+}
+.offer-header p { font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-bottom: 8px; }
+.offer-header h2 {
+  font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800; color: #fff; line-height: 1.2;
+}
+.offer-body { padding: 44px; }
+.offer-includes { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+.offer-includes li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 0.95rem; color: #c8c0e0; line-height: 1.5;
+  padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.offer-includes li:last-child { border-bottom: none; padding-bottom: 0; }
+.offer-includes li .oi {
+  flex-shrink: 0; width: 28px; height: 28px;
+  background: rgba(0,229,200,0.12); border: 1px solid rgba(0,229,200,0.3);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; color: var(--teal); font-weight: 700; margin-top: 1px;
+}
+.offer-includes li .oi.gold-icon {
+  background: rgba(245,179,66,0.12); border-color: rgba(245,179,66,0.3);
+  color: var(--gold);
+}
+.offer-includes li strong { color: var(--text); font-weight: 600; display: block; }
+.value-stack {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 36px;
+}
+.value-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem;
+}
+.value-row:last-child { border-bottom: none; }
+.value-row .label { color: #9a92b0; }
+.value-row .val { color: rgba(245,179,66,0.6); font-size: 0.88rem; }
+.value-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 16px; margin-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-family: var(--font-heading); font-size: 1rem; font-weight: 800;
+}
+.value-total .label { color: var(--text); }
+.value-total .val { color: var(--gold); font-size: 1.1rem; }
+.price-block { text-align: center; margin-bottom: 28px; }
+.price-block .old { color: var(--text-muted); text-decoration: line-through; font-size: 1rem; margin-bottom: 4px; }
+.price-block .current {
+  font-family: var(--font-heading); font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 900; color: #fff; line-height: 1;
+  display: flex; align-items: flex-start; justify-content: center; gap: 4px;
+}
+.price-block .currency { font-size: 1.8rem; margin-top: 10px; color: var(--violet-lt); }
+.price-block .note { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; }
+.btn-cta {
+  display: block; width: 100%; text-align: center;
+  background: linear-gradient(120deg, var(--teal) 0%, var(--teal-dk) 100%);
+  color: #0c0a14;
+  font-family: var(--font-heading); font-size: 1.15rem; font-weight: 900;
+  padding: 22px 36px; border-radius: 10px;
+  text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 40px rgba(0,229,200,0.25);
+}
+.btn-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 60px rgba(0,229,200,0.35); }
+.offer-guarantees {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 0.82rem; color: var(--text-muted);
+  text-align: center;
+}
+.guarantee-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.guarantee-item .g-icon { font-size: 1.2rem; }
+
+/* ── ▌ FAQ ─────────────────────────────────────────────────────── */
+.faq { padding: 90px 0; }
+.faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 0; }
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%; background: none; border: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0;
+  font-family: var(--font-heading); font-size: 1.02rem; font-weight: 800;
+  color: var(--text); text-align: left; gap: 16px;
+  transition: color 0.2s;
+}
+.faq-question:hover { color: var(--violet-lt); }
+.faq-icon {
+  flex-shrink: 0; width: 28px; height: 28px;
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--violet-lt);
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 0.95rem; color: #9a92b0; line-height: 1.7;
+}
+.faq-item.open .faq-answer { max-height: 400px; padding-bottom: 24px; }
+.faq-answer strong { color: var(--text); }
+
+/* ── ▌ FINAL CTA ──────────────────────────────────────────────── */
+.final-cta {
+  padding: 100px 0;
+  text-align: center;
+  background: var(--bg2);
+  position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(124,77,255,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+.final-cta h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;
+  line-height: 1.1; letter-spacing: 0;
+  margin-bottom: 20px;
+}
+.final-cta p { font-size: 1rem; color: #9a92b0; max-width: 500px; margin: 0 auto 40px; line-height: 1.7; }
+.final-price {
+  font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.final-price .old-price {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+.final-price strong { color: var(--teal); font-size: 1.4rem; }
+.btn-cta-center {
+  display: inline-block;
+  background: linear-gradient(120deg, var(--violet) 0%, var(--violet-dk) 100%);
+  color: #fff;
+  font-family: var(--font-heading); font-size: 1.05rem; font-weight: 900;
+  padding: 20px 48px; border-radius: 10px;
+  text-decoration: none;
+  animation: pulseGlow 3s ease-in-out infinite;
+  transition: transform 0.2s;
+  margin-top: 16px;
+}
+.btn-cta-center:hover { transform: translateY(-3px); }
+
+/* ── ▌ FOOTER ─────────────────────────────────────────────────── */
+footer {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.82rem; color: rgba(255,255,255,0.2);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  position: relative; z-index: 1;
+}
+
+/* ── ▌ DIVIDER ────────────────────────────────────────────────── */
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--teal));
+  border-radius: 2px; margin-bottom: 24px;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .chapter-item { padding: 18px 24px; }
+  .offer-body { padding: 28px 24px; }
+  .offer-header { padding: 28px 24px; }
+  .benefit-card.featured { grid-template-columns: 1fr; }
+  .bonus-card { flex-direction: column; gap: 12px; }
+  .bonus-value { margin-left: 0; }
+  .hero-social-proof { align-items: flex-start; flex-wrap: wrap; }
+  .btn-primary,
+  .btn-section-cta,
+  .btn-cta-center {
+    width: 100%;
+    max-width: 360px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ URGENCY BAR ═══════════════════════════════════════════════ -->
+<div class="urgency-bar">
+  🚗 <strong>Oferta por tiempo limitado:</strong> de $25.000 a $11.500 — guía práctica descargable para aprender a conducir con calma
+</div>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+
+    <p class="hero-eyebrow fade-up">Para <span>principiantes al volante</span> que quieren empezar con seguridad</p>
+
+    <h1 class="fade-up delay-1">
+      <span class="line-break">Aprendé a manejar</span>
+      <span class="line-break gradient-text">con calma desde cero</span>
+      <span class="line-break">sin frustrarte en el proceso.</span>
+    </h1>
+
+    <p class="hero-sub fade-up delay-2">
+      <strong>Aprende a manejar con calma</strong> es una guía práctica para entender el auto,
+      dominar pedales y cambios, arrancar sin nervios y construir confianza al volante
+      <strong>paso a paso, incluso si empezás desde cero.</strong>
+    </p>
+
+    <div class="hero-price-badge fade-up delay-3">
+      Oferta por tiempo limitado
+      <span class="price"><span class="price-old">$25.000</span> $11.500</span>
+    </div>
+
+    <div class="fade-up delay-4">
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-primary">
+        Comprar ahora — $11.500 <span class="arrow">→</span>
+      </a>
+      <div class="hero-trust-note">
+        <span><span class="trust-icon">⏳</span>Oferta por tiempo limitado</span>
+        <span><span class="trust-icon">🔒</span>Pago único</span>
+        <span><span class="trust-icon">⚡</span>Acceso inmediato</span>
+        <span><span class="trust-icon">📥</span>PDF descargable</span>
+        <span><span class="trust-icon">♾️</span>Acceso de por vida</span>
+      </div>
+      <div class="hero-social-proof">
+        <span class="stars">★★★★★</span>
+        <span class="proof-sep"></span>
+        <span class="proof-text">Basado en <strong>experiencia real de más de 5 años</strong> manejando y trabajando en transporte público</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FOR WHOM ══════════════════════════════════════════════════ -->
+<section class="for-whom">
+  <div class="container">
+    <h2>Esto es para vos si querés aprender a conducir <strong>y alguna de estas cosas te suena conocida.</strong></h2>
+    <ul class="check-list">
+      <li>Te frustrás porque el auto se apaga, te ponés nervioso/a o sentís que “no sos bueno/a” para manejar</li>
+      <li>Querés entender para qué sirve el embrague, el freno, el acelerador y la palanca de cambios sin vueltas</li>
+      <li>Necesitás una forma simple de arrancar, detenerte, doblar, mirar espejos y practicar sin presión</li>
+      <li>El tráfico, las bocinas o los autos alrededor te abruman y querés saber qué hacer para mantener la calma</li>
+      <li>Buscás una guía clara para tu primera salida y una checklist para subirte al auto con más seguridad</li>
+    </ul>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · Ahorrás $15.200 <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar la guía ahora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PAIN SECTION ══════════════════════════════════════════════ -->
+<section class="pain">
+  <div class="container">
+    <p class="section-label">El problema real</p>
+    <h2 class="section-title">
+      No sos malo/a manejando.<br>
+      <span class="accent">Estás aprendiendo un proceso.</span>
+    </h2>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-number">01</span>
+        <h3>El auto se apaga y sentís que todos te están mirando</h3>
+        <p>Arrancar exige coordinar embrague, acelerador y calma. Si nadie te explica el paso a paso, cada intento parece más difícil de lo que realmente es.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-number">02</span>
+        <h3>No saber cuándo cambiar de marcha ni qué velocidad usar</h3>
+        <p>Primera, segunda, tercera, RPM, reversa. Todo parece demasiado al principio, hasta que entendés qué hace cada marcha y en qué rango usarla.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-number">03</span>
+        <h3>Mirar solo hacia adelante y olvidarte de los espejos</h3>
+        <p>Los espejos son tus ojos extra. La guía te recuerda cuándo mirarlos y cómo sumar pequeñas decisiones que hacen la conducción más segura.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-number">04</span>
+        <h3>Sentir presión cuando hay tráfico, bocinas o autos cerca</h3>
+        <p>La ansiedad aparece rápido cuando hay movimiento alrededor. El ebook enseña a practicar en entornos tranquilos y a usar recursos como balizas, respiración y frenado suave.</p>
+      </div>
+      <div class="pain-card pain-card-last">
+        <span class="pain-number">05</span>
+        <h3>Querer salir a la calle sin una práctica progresiva</h3>
+        <p>La confianza se construye. Primero arrancar y detener, después doblar y usar espejos, luego recorridos conocidos, estacionamiento y recién después una salida real simple.</p>
+      </div>
+    </div>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · Menos miedo antes de tu próxima práctica <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar y empezar hoy →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRANSFORM ═════════════════════════════════════════════════ -->
+<section class="transform">
+  <div class="container">
+    <p class="transform-intro">
+      Esta guía no te promete manejar perfecto en un día.<br>
+      Te da una <span class="accent">ruta simple y práctica</span> para entender el auto,<br>
+      practicar con paciencia y ganar confianza gradual.
+    </p>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · PDF práctico + checklist + plan de 5 días <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar acceso inmediato →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BENEFITS ══════════════════════════════════════════════════ -->
+<section class="benefits">
+  <div class="container">
+    <p class="section-label">Lo que vas a lograr</p>
+    <h2 class="section-title">
+      Menos miedo al volante.<br>
+      <span class="accent-v">Más control en cada práctica.</span>
+    </h2>
+
+    <div class="benefits-grid">
+      <div class="benefit-card featured">
+        <span class="benefit-icon">🚘</span>
+        <div>
+          <h3>Entendés el auto antes de exigirte manejarlo perfecto</h3>
+          <p>La guía empieza por lo esencial: embrague, freno, acelerador, cambios y tablero. Cuando entendés qué hace cada parte, el movimiento deja de sentirse tan misterioso.</p>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🦶</span>
+        <h3>Coordinás pedales y cambios con instrucciones simples</h3>
+        <p>Vas a ver qué pedal usar, cómo soltar el embrague, cuándo acelerar y qué velocidades aproximadas usar en cada marcha para no forzar el motor.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🪞</span>
+        <h3>Sumás microdecisiones que te hacen conducir más seguro/a</h3>
+        <p>Mirar espejos varias veces, anticipar esquinas, desacelerar con tiempo y revisar el tablero se vuelven hábitos pequeños que bajan la ansiedad.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🌬️</span>
+        <h3>Aprendés a responder cuando aparece la presión</h3>
+        <p>El ebook incluye técnicas para mantener la calma en tráfico: respirar, reducir la velocidad, usar balizas si hace falta y buscar un lugar seguro para estacionarte.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">📆</span>
+        <h3>Tenés un plan de 5 días para tu primera salida</h3>
+        <p>La práctica avanza por etapas: arrancar y detener, doblar y usar espejos, recorridos conocidos, estacionamiento y un recorrido real simple.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">✅</span>
+        <h3>Antes de arrancar, sabés qué revisar</h3>
+        <p>Cinturón, asiento, espejos, freno de mano y entorno. La checklist del ebook te ayuda a entrar en modo conducción sin saltarte lo importante.</p>
+      </div>
+    </div>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · Llevate todos los recursos incluidos <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar la guía completa →</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="bonuses">
+  <div class="container">
+    <p class="section-label">Experiencias</p>
+    <h2 class="section-title">Lo que dicen algunos lectores</h2>
+
+    <div class="bonus-grid">
+      <div class="bonus-card"><div><h3>⭐⭐⭐⭐⭐ Sofía M.</h3><p>Nunca había manejado un auto con caja manual y me daba miedo que se apagara en cada semáforo. La explicación de los pedales y el arranque paso a paso me ayudó muchísimo.</p></div></div>
+
+      <div class="bonus-card"><div><h3>⭐⭐⭐⭐⭐ Lucas R.</h3><p>Está explicado de forma simple y sin palabras complicadas. En una tarde entendí conceptos que me habían confundido durante semanas.</p></div></div>
+
+      <div class="bonus-card"><div><h3>⭐⭐⭐⭐⭐ Carla G.</h3><p>La parte sobre manejar con presión y los nervios fue la que más me ayudó. Después del plan de práctica me sentí mucho más tranquila al salir a manejar.</p></div></div>
+
+      <div class="bonus-card"><div><h3>⭐⭐⭐⭐⭐ Martín A.</h3><p>Lo que más valoré fue la estructura. No sabía por dónde empezar a practicar y el plan de 5 días me dio una guía clara para avanzar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contents">
+  <div class="container">
+    <div style="background:rgba(245,179,66,0.08);border:1px solid rgba(245,179,66,0.20);border-radius:18px;padding:28px;margin-bottom:20px;">
+      <p class="section-label" style="color:#f5b342;">Valor percibido</p>
+      <h3 style="margin-bottom:15px;">Todo esto por menos de una clase práctica</h3>
+      <p>📘 Guía práctica completa</p>
+      <p>📊 Tabla de marchas y velocidades</p>
+      <p>🚗 Método para arrancar sin nervios</p>
+      <p>📅 Plan de práctica de 5 días</p>
+      <p>✅ Checklist antes de arrancar</p>
+      <p>🧘 Bonus manejo de pánico</p>
+      <br>
+      <strong>Valor estimado: $31.000</strong><br>
+      <span style="font-size:1.4rem;color:#00e5c8;font-weight:bold;">Hoy: $11.500</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTENTS ══════════════════════════════════════════════════ -->
+<section class="contents">
+  <div class="container">
+    <p class="section-label">Qué incluye el ebook</p>
+    <h2 class="section-title">
+      7 bloques prácticos para<br>
+      <span class="accent">aprender a conducir con calma.</span>
+    </h2>
+
+    <div class="contents-inner">
+      <div class="contents-header">
+        <h2>APRENDE A MANEJAR CON CALMA — Contenido Completo</h2>
+        <p>11 páginas de guía directa, práctica y pensada para principiantes desde cero</p>
+      </div>
+      <div class="chapter-list">
+        <div class="chapter-item">
+          <span class="chapter-num">01</span>
+          <div class="chapter-info">
+            <h4>Aprender a conducir es un proceso</h4>
+            <p>El punto de partida emocional: no frustrarte, no castigarte y entender que ganar confianza lleva práctica, paciencia y repetición.</p>
+            <div class="chapter-tags"><span class="chapter-tag">Calma</span><span class="chapter-tag">Confianza</span><span class="chapter-tag">Proceso</span></div>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <span class="chapter-num">02</span>
+          <div class="chapter-info">
+            <h4>Componentes del auto sin complicaciones</h4>
+            <p>Qué hacen el embrague, el freno, el acelerador y la palanca de cambios para que el vehículo empiece a tener sentido antes de moverse.</p>
+            <div class="chapter-tags"><span class="chapter-tag">Pedales</span><span class="chapter-tag">Cambios</span><span class="chapter-tag">Auto</span></div>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <span class="chapter-num">03</span>
+          <div class="chapter-info">
+            <h4>Marchas, velocidades y RPM</h4>
+            <p>Una referencia simple para usar primera, segunda, tercera, cuarta, quinta y reversa, cuidando el motor y manteniendo el cambio de marcha más ordenado.</p>
+            <div class="chapter-tags"><span class="chapter-tag">Marchas</span><span class="chapter-tag">RPM</span><span class="chapter-tag">Velocidad</span></div>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <span class="chapter-num">04</span>
+          <div class="chapter-info">
+            <h4>Microdecisiones para conducir seguro</h4>
+            <p>Mirar espejos, anticipar esquinas, “peinar” el freno y revisar el tablero como hábitos pequeños que sostienen una conducción más tranquila.</p>
+            <div class="chapter-tags"><span class="chapter-tag">Espejos</span><span class="chapter-tag">Freno</span><span class="chapter-tag">Tablero</span></div>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <span class="chapter-num">05</span>
+          <div class="chapter-info">
+            <h4>Cómo arrancar sin nervios</h4>
+            <p>El paso a paso para pisar embrague, poner primera, acelerar suave, sentir cuándo el auto quiere avanzar y evitar movimientos bruscos.</p>
+            <div class="chapter-tags"><span class="chapter-tag">Arranque</span><span class="chapter-tag">Embrague</span><span class="chapter-tag">Control</span></div>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <span class="chapter-num">06</span>
+          <div class="chapter-info">
+            <h4>Manejar con presión y tráfico</h4>
+            <p>Cómo responder cuando hay bocinas, autos alrededor o ansiedad: practicar en entornos tranquilos, respirar, mantener la calma y usar balizas si hace falta.</p>
+            <div class="chapter-tags"><span class="chapter-tag">Tráfico</span><span class="chapter-tag">Balizas</span><span class="chapter-tag">Respiración</span></div>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <span class="chapter-num">07</span>
+          <div class="chapter-info">
+            <h4>Primera salida, checklist y manejo de pánico</h4>
+            <p>Un plan de práctica de 5 días, una checklist antes de arrancar y una guía para actuar si la situación se vuelve abrumadora.</p>
+            <div class="chapter-tags"><span class="chapter-tag">5 días</span><span class="chapter-tag">Checklist</span><span class="chapter-tag">Pánico</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · Todo explicado para principiantes desde cero <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar ahora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BONUSES ═══════════════════════════════════════════════════ -->
+<section class="bonuses">
+  <div class="container">
+    <p class="section-label">Recursos prácticos incluidos</p>
+    <h2 class="section-title">
+      No es solo lectura.<br>
+      <span class="gold">Son apoyos para practicar con más seguridad.</span>
+    </h2>
+
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <span class="bonus-emoji">⚙️</span>
+        <div>
+          <p class="bonus-label">Recurso 1</p>
+          <h3>Referencia de pedales y cambios</h3>
+          <p>Una explicación clara del embrague, freno, acelerador y palanca de cambios para que sepas qué estás tocando y por qué.</p>
+        </div>
+        <span class="bonus-value">Incluido</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">📊</span>
+        <div>
+          <p class="bonus-label">Recurso 2</p>
+          <h3>Tabla simple de marchas y velocidades</h3>
+          <p>Una guía orientativa para primera, segunda, tercera, cuarta y quinta, con rangos de velocidad y foco en no forzar el motor.</p>
+        </div>
+        <span class="bonus-value">Incluido</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">📅</span>
+        <div>
+          <p class="bonus-label">Recurso 3</p>
+          <h3>Plan de práctica de 5 días para tu primera salida</h3>
+          <p>Una progresión simple: arrancar y detener, doblar y mirar espejos, recorrer zonas conocidas, practicar estacionamiento y hacer un recorrido real simple.</p>
+        </div>
+        <span class="bonus-value">Incluido</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">✅</span>
+        <div>
+          <p class="bonus-label">Recurso 4</p>
+          <h3>Checklist antes de arrancar</h3>
+          <p>Entorno, cinturón, asiento, freno de mano y espejos: los puntos que conviene revisar antes de iniciar la marcha.</p>
+        </div>
+        <span class="bonus-value">Incluido</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">🧘</span>
+        <div>
+          <p class="bonus-label">Recurso 5</p>
+          <h3>Manejo de pánico al volante</h3>
+          <p>Qué hacer si la situación se vuelve abrumadora: encender balizas, frenar suave, mantener la calma, respirar hondo y estacionarte hacia la derecha.</p>
+        </div>
+        <span class="bonus-value">Incluido</span>
+      </div>
+    </div>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · Pagás una vez y tenés acceso de por vida <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar con oferta →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OFFER ══════════════════════════════════════════════════════ -->
+<section class="offer" id="oferta">
+  <div class="container">
+    <div class="offer-box">
+      <div class="offer-header">
+        <p>Todo lo que recibís hoy</p>
+        <h2>La guía práctica para aprender a manejar con calma</h2>
+      </div>
+      <div class="offer-body">
+
+        <ul class="offer-includes">
+          <li>
+            <span class="oi">✓</span>
+            <div><strong>Aprende a manejar con calma — Ebook completo en PDF</strong>
+            11 páginas prácticas para principiantes que quieren entender el auto, arrancar sin nervios y practicar con más seguridad.</div>
+          </li>
+          <li>
+            <span class="oi gold-icon">★</span>
+            <div><strong>Pedales, embrague, freno, acelerador y cambios</strong>
+            Explicados de forma simple para que puedas conectar cada parte con lo que pasa cuando el auto se mueve.</div>
+          </li>
+          <li>
+            <span class="oi gold-icon">★</span>
+            <div><strong>Arranque sin nervios paso a paso</strong>
+            Cómo pisar embrague, poner primera, acelerar suave y soltar de forma progresiva para evitar que el auto se apague.</div>
+          </li>
+          <li>
+            <span class="oi gold-icon">★</span>
+            <div><strong>Microdecisiones de conducción segura</strong>
+            Espejos, esquinas, tablero, desaceleración y hábitos simples que te ayudan a manejar con más atención.</div>
+          </li>
+          <li>
+            <span class="oi gold-icon">★</span>
+            <div><strong>Plan de 5 días para tu primera salida</strong>
+            Una práctica progresiva para pasar de arrancar y detener a hacer un recorrido real simple.</div>
+          </li>
+          <li>
+            <span class="oi gold-icon">★</span>
+            <div><strong>Checklist y manejo de pánico</strong>
+            Qué revisar antes de arrancar y qué hacer si el tráfico, la presión o los nervios te abruman.</div>
+          </li>
+        </ul>
+
+        <div class="value-stack">
+          <div class="value-row"><span class="label">Guía completa en PDF</span><span class="val">11 páginas</span></div>
+          <div class="value-row"><span class="label">Componentes del auto</span><span class="val">Pedales + cambios</span></div>
+          <div class="value-row"><span class="label">Arranque sin nervios</span><span class="val">Paso a paso</span></div>
+          <div class="value-row"><span class="label">Plan de primera salida</span><span class="val">5 días</span></div>
+          <div class="value-row"><span class="label">Checklist antes de arrancar</span><span class="val">Incluida</span></div>
+          <div class="value-row"><span class="label">Manejo de pánico</span><span class="val">Bonus</span></div>
+          <div class="value-total">
+            <span class="label">Todo en un solo recurso</span>
+            <span class="val">PDF descargable</span>
+          </div>
+        </div>
+
+        <div class="price-block">
+          <p class="old">$25.000</p>
+          <div class="current">
+            <span class="currency">$</span>
+            <span>11.500</span>
+          </div>
+          <p class="note">Oferta por tiempo limitado · Pago único · Acceso inmediato · PDF descargable</p>
+        </div>
+
+        <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-cta">
+          Comprar ahora — acceso inmediato →
+        </a>
+
+        <div class="offer-guarantees">
+          <div class="guarantee-item">
+            <span class="g-icon">📥</span>
+            <span>Descarga inmediata</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="g-icon">📘</span>
+            <span>PDF práctico</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="g-icon">🚗</span>
+            <span>Para empezar desde cero</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="g-icon">♾️</span>
+            <span>Acceso de por vida</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══════════════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="container">
+    <p class="section-label">Preguntas frecuentes</p>
+    <h2 class="section-title">
+      Antes de comprar,<br>
+      <span class="accent-v">esto ya tiene respuesta.</span>
+    </h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Sirve si nunca manejé antes?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sí. La guía está pensada para alguien que empieza desde cero y necesita entender lo básico sin frustrarse: pedales, cambios, arranque, espejos, checklist y práctica progresiva. <strong>El enfoque es aprender con calma, no exigirte perfección desde el primer día.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Qué tipo de auto toma como referencia?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          El contenido explica un auto con embrague, freno, acelerador y palanca de cambios. Por eso habla de primera, segunda, tercera, cuarta, quinta y reversa. <strong>También incluye hábitos útiles para cualquier principiante:</strong> mirar espejos, anticipar esquinas, revisar el entorno y mantener la calma.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Me ayuda si me da miedo que el auto se apague?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sí. El ebook dedica una parte específica a cómo arrancar sin nervios: pisar el embrague, colocar primera, acelerar suavemente hasta 1200 o 1500 revoluciones, soltar de a poco y sentir cuándo el auto quiere avanzar. <strong>La idea es que entiendas el movimiento antes de apurarte.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Qué hago si me pongo nervioso/a en el tráfico?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          La guía propone actuar con calma: usar balizas para alertar a otros conductores, frenar suavemente, reducir la velocidad, respirar hondo y, si hace falta, moverte hacia la derecha para estacionarte. <strong>El auto no te apura; la prioridad es recuperar tranquilidad.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿En cuánto tiempo puedo empezar a sentir más confianza?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          El ebook propone una primera progresión de 5 días: arrancar y detener, doblar y usar espejos, hacer recorridos conocidos, practicar estacionamiento y luego un recorrido real simple. Después de eso, la confianza sigue creciendo con práctica constante, paciencia y repetición.
+        </div>
+      </div>
+
+    </div>
+    <div class="section-cta">
+      <p class="section-cta__offer">Oferta por tiempo limitado · Resolvé tus dudas y empezá con un plan claro <strong><span class="old-price">$25.000</span> $11.500</strong></p>
+      <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-section-cta">Comprar la guía hoy →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ══════════════════════════════════════════════════ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>
+      Tu próxima práctica puede<br>
+      <span class="gradient-text">empezar con más calma.</span>
+    </h2>
+    <p>Entendé el auto, practicá paso a paso y recordá lo más importante: aprender a conducir es un proceso. No tenés que hacerlo perfecto, tenés que avanzar con paciencia.</p>
+    <p class="final-price">Oferta por tiempo limitado: <span class="old-price">$25.000</span> <strong>$11.500</strong> — pago único, acceso inmediato</p>
+    <a href="https://pay.hotmart.com/D105970386B" target="_blank" class="btn-cta-center">Comprar ahora — $11.500 →</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p>© 2026 Impulso Digital — Aprende a manejar con calma es un producto digital descargable.</p>
+    <p style="margin-top:6px">La confianza al volante se construye con práctica, paciencia y constancia.</p>
+  </div>
+</footer>
+
+<!-- ═══ FAQ JAVASCRIPT ════════════════════════════════════════════ -->
+<script>
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Smooth scroll reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.pain-card, .benefit-card, .bonus-card, .chapter-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
